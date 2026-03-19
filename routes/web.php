@@ -6,10 +6,13 @@ Auth::routes();
 Route::get('/privacy-policy', 'HomeController@privacy_policy')->name('privacy_policy');
 Route::get('/terms-of-use', 'HomeController@terms_of_use')->name('terms_of_use');
 
+Route::get('/', 'HomeController@home_section')->name('home_section');
+Route::get('/contact_us', 'HomeController@contact_us')->name('contact_us');
+Route::get('/about_us', 'HomeController@about_us')->name('about_us');
 
+Route::get('/login', 'Auth\LoginController@showLoginForm')->name('login');
 Route::group(['middleware' => 'auth'], function () {
 
-    Route::get('/', 'HomeController@dashboard')->name('home');
     Route::get('/home', 'HomeController@dashboard')->name('home');
     Route::get('/dashboard', 'HomeController@dashboard')->name('dashboard');
 

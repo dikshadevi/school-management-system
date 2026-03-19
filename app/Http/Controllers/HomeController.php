@@ -18,22 +18,55 @@ class HomeController extends Controller
     {
         return redirect()->route('dashboard');
     }
-
-    public function privacy_policy()
+    public function login()
     {
-        $data['app_name'] = config('app.name');
-        $data['app_url'] = config('app.url');
-        $data['contact_phone'] = Qs::getSetting('phone');
-        return view('pages.other.privacy_policy', $data);
+         $d=[];
+        if(Qs::userIsTeamSAT()){
+            $d['users'] = $this->user->getAll();
+        }
+        return redirect()->route('Auth.login');
+    }
+
+
+    public function home_section()
+    {
+         return view('index');
+    }
+     public function privacy_policy()
+    {
+        return view('privacy');
     }
 
     public function terms_of_use()
     {
-        $data['app_name'] = config('app.name');
-        $data['app_url'] = config('app.url');
-        $data['contact_phone'] = Qs::getSetting('phone');
-        return view('pages.other.terms_of_use', $data);
+        return view('terms');
     }
+        public function contact_us()
+    {
+        return view('contact');
+    }
+
+    public function about_us()
+    {
+        return view('about');
+    }
+    
+
+    // public function privacy_policy()
+    // {
+    //     $data['app_name'] = config('app.name');
+    //     $data['app_url'] = config('app.url');
+    //     $data['contact_phone'] = Qs::getSetting('phone');
+    //     return view('pages.other.privacy_policy', $data);
+    // }
+
+    // public function terms_of_use()
+    // {
+    //     $data['app_name'] = config('app.name');
+    //     $data['app_url'] = config('app.url');
+    //     $data['contact_phone'] = Qs::getSetting('phone');
+    //     return view('pages.other.terms_of_use', $data);
+    // }
 
     public function dashboard()
     {
